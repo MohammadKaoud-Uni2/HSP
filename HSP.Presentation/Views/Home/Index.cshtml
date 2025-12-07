@@ -1,0 +1,98 @@
+﻿@{
+    ViewData["Title"] = "Home";
+    Layout = "_Layout";
+}
+
+<style>
+    .hero-banner {
+        background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('/images/home-banner.jpg');
+        background-size: cover;
+        background-position: center;
+        height: 500px;
+        border-radius: 20px;
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        overflow: hidden;
+    }
+
+    .service-card img {
+        height: 250px;
+        object-fit: cover;
+        width: 100%;
+    }
+
+    .service-card {
+        border-radius: 15px;
+        transition: .3s ease;
+    }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+</style>
+
+<!-- HERO SECTION -->
+<div class="hero-banner shadow-lg mb-5">
+    <div class="hero-content">
+        <h1 class="display-4 fw-bold mb-3">Your Home, Our Priority</h1>
+        <p class="lead mb-4 fs-5 opacity-75">
+            Professional home services delivered by trusted experts.
+        </p>
+        <a href="#services-preview" class="btn btn-light text-primary px-4 py-2 rounded-pill shadow">
+            Explore Services
+        </a>
+    </div>
+</div>
+
+<!-- INTRO TEXT -->
+<div class="text-center mb-5 intro-section">
+    <h2 class="fw-bold">Elevate Your Living Experience</h2>
+    <p class="text-secondary fs-5 mt-3">
+        We connect you with certified professionals for cleaning, repairing, and home maintenance.
+    </p>
+</div>
+
+<!-- SERVICES -->
+<div id="services-preview" class="row g-4 mb-5">
+    <div class="col-md-4">
+        <div class="service-card shadow bg-white">
+            <img src="/images/service1.jpg" alt="Cleaning" />
+            <div class="p-4">
+                <h5 class="fw-bold">Deep Cleaning</h5>
+                <p class="text-muted small">Spotless results for every corner of your home.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="service-card shadow bg-white">
+            <img src="/images/service2.jpg" alt="Repairs" />
+            <div class="p-4">
+                <h5 class="fw-bold">Expert Repairs</h5>
+                <p class="text-muted small">Plumbing, electrical, and appliance fixes.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="service-card shadow bg-white">
+            <img src="/images/home-banner.jpg" alt="Maintenance" />
+            <div class="p-4">
+                <h5 class="fw-bold">General Maintenance</h5>
+                <p class="text-muted small">Keep your home running smoothly all year.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ABOUT US -->
+<div class="about-us-section shadow-lg p-5 bg-white rounded mb-5">
+    <h2 class="fw-bold mb-4">Who We Are</h2>
+    <p class="text-secondary fs-5">
+        HomeServiceProvider connects homeowners with verified professionals for safe, fast, and reliable home services.
+    </p>
+</div>

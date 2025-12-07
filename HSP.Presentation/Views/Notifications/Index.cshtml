@@ -1,0 +1,168 @@
+﻿@model List<HSP.Presentation.Dto.GetRequestDto>
+
+<div class="container mt-5">
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success text-center fw-semibold">
+            @TempData["Success"]
+        </div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger text-center fw-semibold">
+            @TempData["Error"]
+        </div>
+    }
+
+    <h2 class="fw-bold text-primary text-center mb-4">
+        Your Reservation Requests
+    </h2>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info text-center">
+            No reservation requests found.
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-hover table-bordered shadow-sm" style="background-color: #f9fbfe;">
+                <thead class="table-primary text-center">
+                    <tr>
+                        <th>Provider</th>
+                        <th>Service</th>
+                        <th>Request Date</th>
+                        <th>Reservation Date</th>
+                        <th>Status</th>
+                        <th>Updated On</th>
+                        <th>Rejection Reason</th>
+                        <th>Description</th>
+                        <th>Cancel</th>
+                        <th>Rating</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr class="text-center">
+
+                            <td class="fw-semibold">@item.ServiceProviderName</td>
+
+                            <td>@item.serviceName</td>
+
+                            <td>@item.RequestDate.ToString("yyyy-MM-dd HH:mm")</td>
+
+                            <td>
+                                @if (item.ReservationDate != DateTime.MinValue)
+                                {
+                                    @item.ReservationDate.ToString("yyyy-MM-dd HH:mm")
+                                }
+                                else
+                                {
+                                    <span class="text-muted">—</span>
+                                }
+                            </td>
+
+                            <td>
+                                @if (item.statue == "Pending")
+                                {
+                                    <span class="badge bg-warning text-dark">Pending</span>
+                                }
+                                else if (item.statue == "Accepted")
+                                {
+                                    <span class="badge bg-success">Accepted</span>
+                                }
+                                else if (item.statue == "Rejected")
+                                {
+                                    <span class="badge bg-danger">Rejected</span>
+                                }
+                                else if (item.statue == "Canceled")
+                                {
+                                    <span class="badge bg-secondary">Canceled</span>
+                                }
+                                else if (item.statue == "Completed")
+                                {
+                                    <span class="badge bg-primary">Completed</span>
+                                }
+                            </td>
+
+                            <td>
+                                @if (item.ReservationUpdatedAt != DateTime.MinValue)
+                                {
+                                    <span class="badge bg-info text-dark">
+                                        @item.ReservationUpdatedAt.ToString("yyyy-MM-dd HH:mm")
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="text-muted">—</span>
+                                }
+                            </td>
+
+                            <td>
+                                @if (!string.IsNullOrWhiteSpace(item.RejectionReason))
+                                {
+                                    <span class="text-danger">@item.RejectionReason</span>
+                                }
+                                else
+                                {
+                                    <span class="text-muted">—</span>
+                                }
+                            </td>
+
+                            <td>
+                                @if (!string.IsNullOrWhiteSpace(item.Description))
+                                {
+                                    @item.Description
+                                }
+                                else
+                                {
+                                    <span class="text-muted">—</span>
+                                }
+                            </td>
+
+                            <td>
+                                @if (item.statue == "Pending" || item.statue == "Accepted")
+                                {
+                                    <form method="post" asp-action="Cancel" asp-route-id="@item.Id">
+                                        <button class="btn btn-outline-danger btn-sm fw-semibold">
+                                            Cancel
+                                        </button>
+                                    </form>
+                                }
+                                else
+                                {
+                                    <span class="text-muted">N/A</span>
+                                }
+                            </td>
+
+                            <td>
+                                @if (item.statue == "Completed" && item.RatingScore==0)
+                                {
+                                    <a asp-action="Rate" asp-route-id="@item.Id"
+                                       class="btn btn-outline-primary btn-sm fw-semibold">
+                                        Rate
+                                    </a>
+                                }
+                                else if (item.RatingScore >0)
+                                {
+                                    <span class="text-success fw-semibold">Rated</span>
+                                }
+                                else
+                                {
+                                    <span class="text-muted">N/A</span>
+                                }
+                            </td>
+
+                        </tr>
+                    }
+                </tbody>
+
+            </table>
+        </div>
+    }
+</div>

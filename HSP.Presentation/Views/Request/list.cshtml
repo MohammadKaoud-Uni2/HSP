@@ -1,0 +1,107 @@
+﻿@model List<HSP.DAL.Model.Request>
+
+@{
+    ViewData["Title"] = "Manage Requests";
+}
+
+<h2 class="mb-4">Reservation Requests</h2>
+
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>Customer</th>
+            <th>Service</th>
+            <th>Reservation Date</th>
+            <th>Status</th>
+            <th>Rejection Reason</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var r in Model)
+        {
+            <tr>
+                <td>@r.Customer.UserName</td>
+                <td>@r.service.Name</td>
+                <td>@r.ReservationDate.ToString("yyyy-MM-dd HH:mm")</td>
+                <td>@r.statue</td>
+                <td>@r.RejectionReason</td>
+
+                <td>
+           
+                    <form asp-action="Accept" asp-route-id="@r.Id" method="post" class="d-inline">
+                        <button class="btn btn-success btn-sm" @(r.statue != "Pending" ? "disabled" : "")>
+                            Accept
+                        </button>
+                    </form>
+
+   
+                    <button class="btn btn-danger btn-sm" data-bs-toggle="modal" data-bs-target="#rejectModal-@r.Id"
+                            @(r.statue != "Pending" ? "disabled" : "")>
+                        Reject
+                    </button>
+
+         
+                    <button class="btn btn-warning btn-sm" data-bs-toggle="modal" data-bs-target="#updateModal-@r.Id"
+                            @(r.statue != "Accepted" ? "disabled" : "")>
+                        Update Time
+                    </button>
+
+            
+                    <form asp-action="Complete" asp-route-id="@r.Id" method="post" class="d-inline">
+                        <button class="btn btn-primary btn-sm" @(r.statue != "Accepted" ? "disabled" : "")>
+                            Complete
+                        </button>
+                    </form>
+                </td>
+            </tr>
+
+            <div class="modal fade" id="rejectModal-@r.Id" tabindex="-1">
+                <div class="modal-dialog">
+                    <form asp-action="Reject" method="post">
+                        <input type="hidden" name="id" value="@r.Id" />
+
+                        <div class="modal-content">
+                            <div class="modal-header bg-danger text-white">
+                                <h5 class="modal-title">Reject Request</h5>
+                            </div>
+                            <div class="modal-body">
+                                <label>Reason</label>
+                                <textarea name="reason" class="form-control"></textarea>
+                            </div>
+                            <div class="modal-footer">
+                                <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                                <button class="btn btn-danger">Reject</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+     
+            <div class="modal fade" id="updateModal-@r.Id" tabindex="-1">
+                <div class="modal-dialog">
+                    <form asp-action="UpdateReservation" method="post">
+                        <input type="hidden" name="id" value="@r.Id" />
+
+                        <div class="modal-content">
+                            <div class="modal-header bg-warning">
+                                <h5 class="modal-title">Update Reservation Time</h5>
+                            </div>
+                            <div class="modal-body">
+                                <label>New Date</label>
+                                <input type="datetime-local" name="newDate" class="form-control" required />
+                            </div>
+                            <div class="modal-footer">
+                                <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                                <button class="btn btn-warning">Save</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+        }
+    </tbody>
+</table>

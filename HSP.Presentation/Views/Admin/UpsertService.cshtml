@@ -1,0 +1,69 @@
+﻿@model HSP.DAL.Model.Service
+
+@{
+    ViewData["Title"] = Model.Id == Guid.Empty ? "Create New Service" : $"Edit Service: {Model.Name}";
+    var actionTitle = Model.Id == Guid.Empty ? "Create Service" : "Update Service";
+    var buttonText = Model.Id == Guid.Empty ? "Create" : "Save Changes";
+
+    var categories = ViewBag.Categories as List<HSP.DAL.Model.Category> ?? new List<HSP.DAL.Model.Category>();
+}
+
+<div class="container mt-5">
+
+    <div class="mb-4">
+        <h2 class="fw-bold text-dark">@actionTitle</h2>
+        <p class="text-muted">Define the service name, category, and base pricing details.</p>
+    </div>
+
+    <div class="card shadow-lg border-0 mx-auto" style="max-width: 600px;">
+        <div class="card-body p-4">
+
+            <form asp-action="UpsertService" method="post">
+                <input type="hidden" asp-for="Id" />
+
+                <div class="mb-3">
+                    <label asp-for="Name" class="form-label fw-semibold">Service Name</label>
+                    <input asp-for="Name" class="form-control form-control-lg" placeholder="e.g., Plumbing, Deep Cleaning" required />
+                    <span asp-validation-for="Name" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="CategoryId" class="form-label fw-semibold">Category</label>
+                    <select asp-for="CategoryId" class="form-select form-control-lg" required>
+                        <option value="">-- Select Category --</option>
+                        @foreach (var cat in categories)
+                        {
+                            <option value="@cat.Id">@cat.Name</option>
+                        }
+                    </select>
+                    <span asp-validation-for="CategoryId" class="text-danger small"></span>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Price" class="form-label fw-semibold">Base Price ($)</label>
+                        <input asp-for="Price" type="number" step="0.01" min="0" class="form-control form-control-lg" placeholder="e.g., 50.00" required />
+                        <span asp-validation-for="Price" class="text-danger small"></span>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Unit" class="form-label fw-semibold">Billing Unit</label>
+                        <input asp-for="Unit" class="form-control form-control-lg" placeholder="e.g., hour, visit, project" required />
+                        <span asp-validation-for="Unit" class="text-danger small"></span>
+                    </div>
+                </div>
+
+
+                <div class="d-flex justify-content-end pt-3">
+                    <a asp-action="ServiceList" class="btn btn-outline-secondary me-3 px-4">
+                        <i class="fas fa-times me-2"></i> Cancel
+                    </a>
+                    <button type="submit" class="btn btn-primary px-5 shadow-sm">
+                        <i class="fas fa-save me-2"></i> @buttonText
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+

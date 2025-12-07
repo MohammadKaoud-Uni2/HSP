@@ -1,0 +1,23 @@
+﻿@if (!ViewData.ModelState.IsValid && ViewData.ModelState.ErrorCount > 0)
+{
+    <div id="globalErrorBox"
+         class="mb-4 p-3 text-red-700 bg-red-100 border border-red-300 rounded-lg text-sm font-medium">
+        @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+        {
+            <div>@error.ErrorMessage</div>
+        }
+    </div>
+
+    <script>
+        // Auto hide after 4 seconds
+        setTimeout(() => {
+            const box = document.getElementById("globalErrorBox");
+            if (box) {
+                box.classList.add("opacity-0");
+                box.classList.add("transition");
+                box.classList.add("duration-700");
+                setTimeout(() => box.remove(), 800);
+            }
+        }, 4000);
+    </script>
+}

@@ -1,0 +1,14 @@
+C:\Users\bqaou\source\repos\HSP\HSP.DAL\bin\Debug\net8.0\HSP.DAL.deps.json
+C:\Users\bqaou\source\repos\HSP\HSP.DAL\bin\Debug\net8.0\HSP.DAL.runtimeconfig.json
+C:\Users\bqaou\source\repos\HSP\HSP.DAL\bin\Debug\net8.0\HSP.DAL.dll
+C:\Users\bqaou\source\repos\HSP\HSP.DAL\bin\Debug\net8.0\HSP.DAL.pdb
+C:\Users\bqaou\source\repos\HSP\HSP.DAL\obj\Debug\net8.0\HSP.DAL.csproj.AssemblyReference.cache
+C:\Users\bqaou\source\repos\HSP\HSP.DAL\obj\Debug\net8.0\HSP.DAL.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\bqaou\source\repos\HSP\HSP.DAL\obj\Debug\net8.0\HSP.DAL.AssemblyInfoInputs.cache
+C:\Users\bqaou\source\repos\HSP\HSP.DAL\obj\Debug\net8.0\HSP.DAL.AssemblyInfo.cs
+C:\Users\bqaou\source\repos\HSP\HSP.DAL\obj\Debug\net8.0\HSP.DAL.csproj.CoreCompileInputs.cache
+C:\Users\bqaou\source\repos\HSP\HSP.DAL\obj\Debug\net8.0\HSP.DAL.dll
+C:\Users\bqaou\source\repos\HSP\HSP.DAL\obj\Debug\net8.0\refint\HSP.DAL.dll
+C:\Users\bqaou\source\repos\HSP\HSP.DAL\obj\Debug\net8.0\HSP.DAL.pdb
+C:\Users\bqaou\source\repos\HSP\HSP.DAL\obj\Debug\net8.0\HSP.DAL.genruntimeconfig.cache
+C:\Users\bqaou\source\repos\HSP\HSP.DAL\obj\Debug\net8.0\ref\HSP.DAL.dll

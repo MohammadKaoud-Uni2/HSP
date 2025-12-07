@@ -1,0 +1,121 @@
+﻿@using System.Security.Claims
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - HomeServiceProvider</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+
+<body style="font-family:'Poppins',sans-serif;background-color:#fcfcfc;color:#333;">
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top shadow-sm" style="padding:15px 0;background:rgba(255,255,255,0.95) !important;backdrop-filter:blur(10px);">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-primary fs-4" asp-controller="Home" asp-action="Index">
+                <i class="fas fa-home me-2"></i>HomeService<span class="text-dark">Provider</span>
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-4">
+                    <li class="nav-item">
+                        <a class="nav-link" asp-controller="Home" asp-action="Index">Home</a>
+                    </li>
+
+                    @if (User.Identity.IsAuthenticated && User.IsInRole("Customer"))
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Notifications" asp-action="Index">Notifications</a>
+                        </li>
+                    }
+                </ul>
+
+                <ul class="navbar-nav align-items-center">
+                    @if (User.Identity.IsAuthenticated && User.IsInRole("ServiceProvider"))
+                    {
+                        <li class="nav-item me-3">
+                            <a class="nav-link" asp-controller="ServiceProvider" asp-action="Profile">My Profile</a>
+                        </li>
+                    }
+                    @if (User.Identity.IsAuthenticated && User.IsInRole("Admin"))
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Admin" asp-action="Dashboard">Admin Dashboard</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Admin" asp-action="UsersList">UserList</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Admin" asp-action="ServiceList">ServiceList</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Admin" asp-action="ReviewsList">ReviewsList</a>
+                        </li>
+                    }
+
+
+                    @if (User.Identity.IsAuthenticated)
+                    {
+                        <li class="nav-item me-3">
+                            <span class="nav-link fw-bold text-dark">
+                                Hi, @User.FindFirst(ClaimTypes.Name)?.Value
+                            </span>
+                        </li>
+
+                        <form asp-controller="Authentication" asp-action="Logout" method="post">
+                            <button class="btn btn-primary rounded-pill px-4" type="submit">Logout</button>
+                        </form>
+                    }
+                    else
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link me-3" asp-controller="Authentication" asp-action="Login">Login</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="btn btn-primary rounded-pill px-4 shadow-sm"
+                               asp-controller="Authentication" asp-action="Register">
+                                Get Started
+                            </a>
+                        </li>
+                    }
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- PAGE SPACER -->
+    <div style="height: 80px;"></div>
+
+    <!-- PAGE CONTENT -->
+    <div class="container mt-4">
+        @RenderBody()
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer mt-auto py-4 bg-dark text-white">
+        <div class="container text-center">
+            <div class="mb-3">
+                <span class="fw-bold fs-5">HomeServiceProvider</span>
+            </div>
+            <p class="text-muted small mb-2">&copy; 2025 HomeServiceProvider. All rights reserved.</p>
+            <div>
+                <a asp-controller="Home" asp-action="Privacy" class="text-decoration-none text-light mx-2 small">Privacy Policy</a>
+                <span class="text-muted">|</span>
+                <a href="#" class="text-decoration-none text-light mx-2 small">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+</body>
+</html>

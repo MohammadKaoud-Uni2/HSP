@@ -1,0 +1,237 @@
+﻿@model List<HSP.DAL.Model.Request>
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<div class="container-fluid mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold text-dark">Dashboard Overview</h2>
+            <p class="text-muted">Welcome back, Admin. Here's what's happening today.</p>
+        </div>
+        <button class="btn btn-primary shadow-sm">
+            <i class="fas fa-download me-2"></i>Generate Report
+        </button>
+    </div>
+
+    <div class="row g-4 mb-5">
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm h-100" style="border-left: 5px solid #0d6efd !important;">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="text-muted text-uppercase mb-2">Total Customers</h6>
+                            <h3 class="fw-bold text-dark mb-0">@ViewBag.UsersCount</h3>
+                        </div>
+                        <div class="icon-box bg-light text-primary rounded-circle p-3">
+                            <i class="fas fa-users fa-2x"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm h-100" style="border-left: 5px solid #198754 !important;">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="text-muted text-uppercase mb-2">Total Reservations</h6>
+                            <h3 class="fw-bold text-dark mb-0">@ViewBag.ReservationsCount</h3>
+                        </div>
+                        <div class="icon-box bg-light text-success rounded-circle p-3">
+                            <i class="fas fa-calendar-check fa-2x"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm h-100" style="border-left: 5px solid #ffc107 !important;">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="text-muted text-uppercase mb-2">Service Providers</h6>
+                            <h3 class="fw-bold text-dark mb-0">@ViewBag.ProvidersCount</h3>
+                        </div>
+                        <div class="icon-box bg-light text-warning rounded-circle p-3">
+                            <i class="fas fa-hard-hat fa-2x"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm h-100" style="border-left: 5px solid #dc3545 !important;">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="text-muted text-uppercase mb-2">Avg. Rating</h6>
+                            <h3 class="fw-bold text-dark mb-0">@ViewBag.Reviews <small class="fs-6 text-muted">/ 5</small></h3>
+                        </div>
+                        <div class="icon-box bg-light text-danger rounded-circle p-3">
+                            <i class="fas fa-star fa-2x"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4 mb-5">
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-white py-3">
+                    <h5 class="card-title fw-bold mb-0">Top Requested Services</h5>
+                </div>
+                <div class="card-body">
+                    <canvas id="servicesChart" height="120"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-white py-3">
+                    <h5 class="card-title fw-bold mb-0">Request Status</h5>
+                </div>
+                <div class="card-body">
+                    <canvas id="statusChart" height="200"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+            <h5 class="card-title fw-bold mb-0">Recent Reservations</h5>
+            <a href="#" class="btn btn-sm btn-outline-primary">View All</a>
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="bg-light">
+                        <tr>
+                            <th class="ps-4">Customer</th>
+                            <th>Service</th>
+                            <th>Provider</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                            <th>Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model != null)
+                        {
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td class="ps-4">
+                                        <div class="d-flex align-items-center">
+                                            <img src="https://ui-avatars.com/api/?name=@(item.Customer?.UserName ?? "C")&background=random" class="rounded-circle me-3" width="40" height="40" alt="Avatar">
+                                            <div>
+                                                <div class="fw-bold">@(item.Customer?.UserName ?? "Unknown")</div>
+                                                <div class="small text-muted">Customer</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <span class="fw-semibold">@(item.service.Name ?? "General")</span>
+                                    </td>
+                                    <td>
+                                        @if (item.ServiceProvider != null)
+                                        {
+                                            <div class="d-flex align-items-center">
+                                                <div class="small">@item.ServiceProvider.UserName</div>
+                                            </div>
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted fst-italic">Unassigned</span>
+                                        }
+                                    </td>
+                                    <td>@item.RequestDate.ToString("MMM dd, yyyy")</td>
+                                    <td>
+                                        @if (item.statue == "Pending")
+                                        {
+                                            <span class="badge bg-warning text-dark rounded-pill px-3">Pending</span>
+                                        }
+                                        else if (item.statue == "Accepted" || item.statue == "Completed")
+                                        {
+                                            <span class="badge bg-success rounded-pill px-3">@item.statue</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-secondary rounded-pill px-3">@item.statue</span>
+                                        }
+                                    </td>
+                                    <td>
+                                        <span class="fw-bold">$@(item.service.Price.ToString() ?? "0")</span>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="6" class="text-center py-4">No recent activity found.</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+       var serviceLabels = JSON.parse('@Html.Raw(ViewBag.ServiceLabels ?? "[]")');
+    var serviceValues = JSON.parse('@Html.Raw(ViewBag.ServiceValues ?? "[]")');
+    var statusLabels  = JSON.parse('@Html.Raw(ViewBag.StatusLabels ?? "[]")');
+    var statusValues  = JSON.parse('@Html.Raw(ViewBag.StatusValues ?? "[]")');
+
+
+  
+    const ctxServices = document.getElementById('servicesChart').getContext('2d');
+    new Chart(ctxServices, {
+        type: 'bar',
+        data: {
+            labels: serviceLabels,
+            datasets: [{
+                label: 'Reservations',
+                data: serviceValues,
+                backgroundColor: '#0d6efd',
+                borderRadius: 5
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: { legend: { display: false } },
+            scales: { y: { beginAtZero: true } }
+        }
+    });
+
+
+    const ctxStatus = document.getElementById('statusChart').getContext('2d');
+    new Chart(ctxStatus, {
+        type: 'doughnut',
+        data: {
+            labels: statusLabels,
+            datasets: [{
+                data: statusValues,
+                backgroundColor: ['#ffc107', '#198754', '#dc3545', '#0dcaf0'],
+                borderWidth: 0
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: { position: 'bottom' }
+            }
+        }
+    });
+</script>

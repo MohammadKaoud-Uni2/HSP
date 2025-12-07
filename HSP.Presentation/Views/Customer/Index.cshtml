@@ -1,0 +1,162 @@
+﻿@using HSP.Presentation.Dto
+@model List<ServiceProviderListDto>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<div class="container py-5">
+
+    <div class="text-center mb-5">
+        <h1 class="fw-bold">Find the Perfect Service Provider</h1>
+        <p class="text-muted">Search by area, service type, or hourly price</p>
+    </div>
+
+    <form method="get" class="row g-3 mb-4 bg-white p-4 rounded shadow-sm">
+        <div class="col-md-3">
+            <input name="Area" type="text" class="form-control" placeholder="Search by Area" value="@Context.Request.Query["Area"]">
+        </div>
+
+        <div class="col-md-3">
+            <select name="Category" class="form-select">
+                <option value="">All Categories</option>
+                @foreach (var c in ViewBag.Categories)
+                {
+                    <option value="@c" selected="@(Context.Request.Query["Category"] == c ? "selected" : null)">@c</option>
+                }
+            </select>
+        </div>
+
+        <div class="col-md-3">
+            <select name="Service" class="form-select">
+                <option value="">All Services</option>
+                @foreach (var s in ViewBag.Services)
+                {
+                    <option value="@s.Name" selected="@(Context.Request.Query["Service"] == s.Name ? "selected" : null)">@s.Name</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-3">
+            <input name="MaxPrice" type="number" class="form-control" placeholder="Max Cost ($)" value="@Context.Request.Query["MaxPrice"]">
+        </div>
+        <div class="col-md-12 d-grid">
+            <button class="btn btn-primary fw-semibold">Search</button>
+        </div>
+    </form>
+
+    <div class="row g-4">
+
+        @foreach (var p in Model)
+        {
+            <div class="col-md-4">
+                <div class="card shadow-sm border-0 h-100" style="background:#eef3ff;">
+
+                    <div class="card-body">
+
+                        <h5 class="card-title fw-bold mb-2">@p.Name</h5>
+
+                        <span class="badge bg-warning text-dark mb-3">
+                            ⭐ @p.Rating
+                        </span>
+
+                        <p class="small mb-1">
+                            <strong class="text-primary">Experience:</strong> @p.YearsExperience yrs
+                        </p>
+
+                        <p class="small mb-1">
+                            <strong class="text-success">Price:</strong>
+                            <span id="price-@p.Id" class="fw-bold text-dark">Select a service</span>
+                        </p>
+                        <hr>
+
+                        <p class="small">
+                            <strong class="text-primary">Services:</strong><br />
+                         
+                            @string.Join(", ", p.Services.Select(s=>s.Name))
+                        </p>
+
+                        <p class="small">
+                            <strong class="text-primary">Covered Areas:</strong><br />
+                            @string.Join(", ", p.CoveredAreas)
+                        </p>
+
+                        <div class="d-grid mt-3">
+
+                            @if (p.Services.Count == 1)
+                            {
+                                <a asp-controller="Request"
+                                   asp-action="CreateRequest"
+                                   asp-route-providerId="@p.Id"
+                                   asp-route-serviceName="@p.Services.First().Name" 
+                                   class="btn btn-outline-primary fw-semibold">
+                                    Request Reservation
+                                </a>
+                            }
+                            else
+                            {
+                                <select class="form-select mb-2 service-select" id="serviceSelect-@p.Id"
+                                        onchange="updatePrice('@p.Id')">
+                                    <option value="">-- Select Service --</option>
+                                    @foreach (var s in p.Services)
+                                    {
+                                        <option value="@s.Name"
+                                                data-price="@s.Price"
+                                                data-unit="@s.Unit">
+                                            @s.Name
+                                        </option>
+                                    }
+                                </select>
+
+
+                                <button type="button"
+                                        class="btn btn-outline-primary fw-semibold"
+                                        onclick="goToRequest('@p.Id')"
+                                        id="requestButton-@p.Id"
+                                        >
+                                    Request Reservation
+                                </button>
+                            }
+                        </div>
+
+
+                    </div>
+                </div>
+            </div>
+        }
+
+    </div>
+
+</div>
+<script>
+
+    function toggleButton(providerId) {
+         const dropdown = document.getElementById("serviceSelect-" + providerId);
+         const button = document.getElementById("requestButton-" + providerId);
+
+         button.disabled = !dropdown.value;
+     }
+
+     function goToRequest(providerId) { 
+         const dropdown = document.getElementById("serviceSelect-" + providerId);
+         const selectedService = dropdown.value;
+
+         if (!selectedService) {
+             alert("Please select a service.");
+             return;
+         }
+
+         window.location.href = `/Request/CreateRequest?providerId=${providerId}&serviceName=${encodeURIComponent(selectedService)}`;
+     }w.location.href = `/Request/CreateRequest?providerId=${providerId}&serviceName=${encodeURIComponent(selectedService)}`;
+
+
+        function updatePrice(providerId) {
+        const dropdown = document.getElementById("serviceSelect-" + providerId);
+        const priceBox = document.getElementById("price-" + providerId);
+
+        const price = dropdown.selectedOptions[0].getAttribute("data-price");
+        const unit = dropdown.selectedOptions[0].getAttribute("data-unit");
+
+        if (!price) {
+            priceBox.textContent = "Select a service";
+            return;
+        }
+
+        priceBox.textContent = `$${parseFloat(price).toFixed(2)} / ${unit ?? "Unit"}`;
+    }
+</script>

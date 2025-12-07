@@ -1,0 +1,178 @@
+﻿@using HSP.Presentation.Dto
+@model RegisterDto
+
+@{
+    ViewData["Title"] = "Register";
+}
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<div class="bg-gradient-to-br  to-indigo-50 min-h-screen flex items-center justify-center p-4">
+
+    <div class="max-w-2xl w-full bg-white/90 backdrop-blur-2xl shadow-xl p-10 rounded-2xl">
+
+        <div class="text-center mb-6">
+            <h2 class="text-3xl font-bold text-gray-900">Create an Account</h2>
+            <p class="text-gray-500 mt-1">Join our Home Service community</p>
+        </div>
+
+        <form asp-action="Register" method="post" class="space-y-6">
+            @await Html.PartialAsync("_ValidationMessage")
+
+            @Html.AntiForgeryToken()
+
+            <div class="grid md:grid-cols-2 gap-6">
+
+                <div class="md:col-span-2">
+                    <label class="text-sm font-medium text-gray-700">Email</label>
+                    <input type="email" name="Email" value="@Model?.Email"
+                           class="mt-1 w-full px-3 py-2 border rounded-lg shadow-sm focus:ring-indigo-500 focus:border-indigo-500"
+                           placeholder="Email address" required />
+                    @Html.ValidationMessageFor(m => m.Email, "", new { @class = "text-red-500 text-sm" })
+                </div>
+                <div class="md:col-span-1">
+                    <label class="text-sm font-medium text-gray-700">UserName</label>
+                    <input type="text" name="UserName" value="@Model?.UserName"
+                           class="mt-1 w-full px-3 py-2 border rounded-lg shadow-sm focus:ring-indigo-500 focus:border-indigo-500"
+                           placeholder="UserName" required />
+                    @Html.ValidationMessageFor(m => m.UserName, "", new { @class = "text-red-500 text-sm" })
+                </div>
+
+                <div>
+                    <label class="text-sm font-medium text-gray-700">Password</label>
+                    <input type="password" name="Password"
+                           class="mt-1 w-full px-3 py-2 border rounded-lg shadow-sm focus:ring-indigo-500 focus:border-indigo-500"
+                           placeholder="Password" required />
+                </div>
+
+                <div>
+                    <label class="text-sm font-medium text-gray-700">Confirm Password</label>
+                    <input type="password" name="ConfirmPassword"
+                           class="mt-1 w-full px-3 py-2 border rounded-lg shadow-sm focus:ring-indigo-500 focus:border-indigo-500"
+                           placeholder="Confirm Password" required />
+                </div>
+
+                <div class="md:col-span-2">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">I am a:</label>
+                    <div class="flex gap-6">
+                        <label class="flex items-center">
+                            <input type="radio" name="UserType" value="Customer" checked onclick="toggleUserTypeFields()">
+                            <span class="ml-2">Customer</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="radio" name="UserType" value="ServiceProvider" onclick="toggleUserTypeFields()">
+                            <span class="ml-2">Service Provider</span>
+                        </label>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Customer Fields -->
+            <div id="customerFields" class="space-y-4">
+
+                <label class="block text-sm font-medium text-gray-700">Shipping Address</label>
+                <input type="text" name="ShippingAddress" value="@Model?.ShippingAddress"
+                       class="w-full px-3 py-2 border rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
+
+                <label class="block text-sm font-medium text-gray-700">Date of Birth</label>
+                <input type="date" name="DateOfBirth" value="@(Model?.DateOfBirth?.ToString("yyyy-MM-dd"))"
+                       class="w-full px-3 py-2 border rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
+            </div>
+
+            <!-- Service Provider Fields -->
+            <div id="serviceProviderFields" class="space-y-4 hidden">
+
+                <label class="block text-sm font-medium text-gray-700">Company Name</label>
+                <input type="text" name="CompanyName" value="@Model?.CompanyName"
+                       class="w-full px-3 py-2 border rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
+
+                <label class="block text-sm font-medium text-gray-700">Years of Experience</label>
+                <input type="number" name="YearsExperience" value="@Model?.YearsExperience"
+                       class="w-full px-3 py-2 border rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
+
+                <label class="block text-sm font-medium text-gray-700">Business License</label>
+                <input type="text" name="BusinessLicense" value="@Model?.BusinessLicense"
+                       class="w-full px-3 py-2 border rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
+                
+
+                <label class="block text-sm font-medium text-gray-700">Service Type</label>
+                <div class="grid grid-cols-2 gap-2">
+                    @foreach (var service in ViewBag.Services)
+                    {
+                        <label class="flex items-center gap-2">
+                            <input type="checkbox" name="SelectedServices" value="@service.Id" />
+                            <span>@service.Name</span>
+                        </label>
+                    }
+                </div>
+
+             
+                
+
+                <label class="block text-sm font-medium text-gray-700">Covered Areas</label>
+                <div id="coveredAreasContainer" class="space-y-3">
+                    <div class="flex gap-3">
+                        <input type="text" name="CoveredAreas[0]"
+                               class="w-full px-3 py-2 border rounded-lg focus:ring-indigo-500 focus:border-indigo-500"
+                               placeholder="Enter covered area" />
+
+                        <button type="button"
+                                onclick="addCoveredAreaField()"
+                                class="px-3 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700">
+                            +
+                        </button>
+                    </div>
+                </div>
+
+             
+            </div>
+
+            <button type="submit"
+                    class="w-full py-2 rounded-lg text-white bg-indigo-600 hover:bg-indigo-700 transition shadow font-medium">
+                Register
+            </button>
+
+            <p class="text-center text-sm">
+                <a href="/Authentication/Login" class="text-indigo-600 hover:text-indigo-500 font-medium">
+                    Already have an account? Sign in
+                </a>
+            </p>
+        </form>
+    </div>
+</div>
+
+<script>
+    function toggleUserTypeFields() {
+        const selected = document.querySelector('input[name="UserType"]:checked').value;
+        document.getElementById('customerFields').classList.toggle('hidden', selected !== 'Customer');
+        document.getElementById('serviceProviderFields').classList.toggle('hidden', selected !== 'ServiceProvider');
+    }
+
+    document.addEventListener("DOMContentLoaded", toggleUserTypeFields);
+    
+    let coveredAreaIndex = 1;
+
+    function addCoveredAreaField() {
+        const container = document.getElementById("coveredAreasContainer");
+
+        const div = document.createElement("div");
+        div.classList = "flex gap-3";
+
+        div.innerHTML = `
+            <input type="text" name="CoveredAreas[${coveredAreaIndex}]"
+                   class="w-full px-3 py-2 border rounded-lg focus:ring-indigo-500 focus:border-indigo-500"
+                   placeholder="Enter covered area" />
+
+            <button type="button"
+                    onclick="this.parentElement.remove()"
+                    class="px-3 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700">
+                -
+            </button>
+        `;
+
+        container.appendChild(div);
+        coveredAreaIndex++;
+    }
+
+</script>
